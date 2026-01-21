@@ -71,8 +71,9 @@ foreach ($kata as $k) {
     foreach ($kamus as $kata_baku) {
 
         if (abs(strlen($kata_baku) - $panjang) > 2) continue;
-
+// Levenshtein Distance
         $lev = levenshtein($k, $kata_baku);
+// Sequence Matcher
         $sim = sequenceSimilarity($k, $kata_baku);
 
         if ($lev <= $threshold && $sim >= 0.75) {
@@ -93,7 +94,8 @@ foreach ($kata_typo as $typo) {
 
     $jumlah = 0;
     foreach ($kata as $isi) {
-        if ($isi === $typo) { // exact match
+// Rabin–Karp (Exact Matching)    
+    if ($isi === $typo) { // exact match
             $jumlah++;
         }
     }
